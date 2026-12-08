@@ -230,7 +230,7 @@
   <script type="text/babel">
     const { useState, useEffect, useCallback, useRef } = React;
 
-    const API_BASE = "http://localhost:3001/api/v1";
+    const API_BASE = location.port === "5500" ? "http://localhost:3001/api/v1" : "/api/v1";
     // Khi kiểm thử với mock server của giảng viên, chỉ cần đổi dòng trên:
     // const API_BASE = "<MOCK_URL>/good/api/v1";
 

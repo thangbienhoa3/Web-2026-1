@@ -57,6 +57,13 @@ async function run() {
   }
 
   try {
+    await test("WEB", "GET / phục vụ giao diện RBAC", async () => {
+      const res = await request(baseUrl, "GET", "/");
+      assert.equal(res.status, 200);
+      assert.match(res.headers.get("content-type"), /^text\/html\b/);
+      assert.match(res.text, /<div id="root"><\/div>/);
+    });
+
     const adminToken = await login(baseUrl, "20235427@sis.hust.edu.vn", "Admin@2026");
     const mgrToken = await login(baseUrl, "thanhvien1@sis.hust.edu.vn", "UserMgr@2026");
     const auditorToken = await login(baseUrl, "thanhvien2@sis.hust.edu.vn", "Auditor@2026");

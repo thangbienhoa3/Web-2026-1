@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("node:path");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -27,6 +28,10 @@ app.use("/api/v1", require("./routes/auth")); // /auth/tokens, /me
 app.use("/api/v1/users", require("./routes/users"));
 app.use("/api/v1/roles", require("./routes/roles"));
 app.use("/api/v1/permissions", require("./routes/permissions"));
+
+app.get("/", (req, res) =>
+  res.sendFile(path.join(__dirname, "../frontend/index.html"))
+);
 
 // 404 cho endpoint không tồn tại (dạng JSON, không trả HTML mặc định)
 app.use((req, res) =>

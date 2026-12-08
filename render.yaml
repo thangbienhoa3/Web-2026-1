@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: web-ex
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: rbac-app
+    buildCommand: npm --prefix backend ci --omit=dev
+    startCommand: npm --prefix backend start
+    healthCheckPath: /
+    domains:
+      - web-ex.vuquangthang.xyz
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
